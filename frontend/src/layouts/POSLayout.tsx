@@ -1,11 +1,13 @@
+import { Suspense } from "react";
 import { Outlet } from "react-router-dom";
+import PageLoader from "@/components/shared/PageLoader";
 
 export default function POSLayout() {
   return (
-    <div className="flex h-screen overflow-hidden bg-gray-50">
-      <main className="flex-1 overflow-y-auto">
+    <div className="h-screen overflow-hidden bg-slate-100">
+      <Suspense fallback={<PageLoader />}>
         <Outlet />
-      </main>
+      </Suspense>
     </div>
   );
 }

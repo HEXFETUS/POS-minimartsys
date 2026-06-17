@@ -1,32 +1,34 @@
+import { lazy } from "react";
 import { createBrowserRouter } from "react-router-dom";
 import AuthLayout from "@/layouts/AuthLayout";
 import DashboardLayout from "@/layouts/DashboardLayout";
 import POSLayout from "@/layouts/POSLayout";
 import ProtectedRoute from "./ProtectedRoute";
 
-// Lazy load pages
-import LoginPage from "@/pages/auth/LoginPage";
-import ForgotPasswordPage from "@/pages/auth/ForgotPasswordPage";
-import DashboardPage from "@/pages/dashboard/DashboardPage";
-import ProductsPage from "@/pages/inventory/ProductsPage";
-import CategoriesPage from "@/pages/inventory/CategoriesPage";
-import StockLevelsPage from "@/pages/inventory/StockLevelsPage";
-import StockMovementPage from "@/pages/inventory/StockMovementPage";
-import SupplierListPage from "@/pages/suppliers/SupplierListPage";
-import PurchaseOrdersPage from "@/pages/purchases/PurchaseOrdersPage";
-import ReceivingPage from "@/pages/purchases/ReceivingPage";
-import NewSalePage from "@/pages/pos/NewSalePage";
-import ReceiptPage from "@/pages/pos/ReceiptPage";
-import TransactionsPage from "@/pages/sales/TransactionsPage";
-import ReturnsPage from "@/pages/sales/ReturnsPage";
-import CustomerListPage from "@/pages/customers/CustomerListPage";
-import SalesReportPage from "@/pages/reports/SalesReportPage";
-import InventoryReportPage from "@/pages/reports/InventoryReportPage";
-import ProfitReportPage from "@/pages/reports/ProfitReportPage";
-import UsersPage from "@/pages/admin/UsersPage";
-import RolesPage from "@/pages/admin/RolesPage";
-import AuditLogsPage from "@/pages/admin/AuditLogsPage";
-import SettingsPage from "@/pages/admin/SettingsPage";
+// Lazy-loaded pages — each becomes its own chunk so heavy deps
+// (e.g. recharts on dashboard/reports) only load when needed.
+const LoginPage = lazy(() => import("@/pages/auth/LoginPage"));
+const ForgotPasswordPage = lazy(() => import("@/pages/auth/ForgotPasswordPage"));
+const DashboardPage = lazy(() => import("@/pages/dashboard/DashboardPage"));
+const ProductsPage = lazy(() => import("@/pages/inventory/ProductsPage"));
+const CategoriesPage = lazy(() => import("@/pages/inventory/CategoriesPage"));
+const StockLevelsPage = lazy(() => import("@/pages/inventory/StockLevelsPage"));
+const StockMovementPage = lazy(() => import("@/pages/inventory/StockMovementPage"));
+const SupplierListPage = lazy(() => import("@/pages/suppliers/SupplierListPage"));
+const PurchaseOrdersPage = lazy(() => import("@/pages/purchases/PurchaseOrdersPage"));
+const ReceivingPage = lazy(() => import("@/pages/purchases/ReceivingPage"));
+const NewSalePage = lazy(() => import("@/pages/pos/NewSalePage"));
+const ReceiptPage = lazy(() => import("@/pages/pos/ReceiptPage"));
+const TransactionsPage = lazy(() => import("@/pages/sales/TransactionsPage"));
+const ReturnsPage = lazy(() => import("@/pages/sales/ReturnsPage"));
+const CustomerListPage = lazy(() => import("@/pages/customers/CustomerListPage"));
+const SalesReportPage = lazy(() => import("@/pages/reports/SalesReportPage"));
+const InventoryReportPage = lazy(() => import("@/pages/reports/InventoryReportPage"));
+const ProfitReportPage = lazy(() => import("@/pages/reports/ProfitReportPage"));
+const UsersPage = lazy(() => import("@/pages/admin/UsersPage"));
+const RolesPage = lazy(() => import("@/pages/admin/RolesPage"));
+const AuditLogsPage = lazy(() => import("@/pages/admin/AuditLogsPage"));
+const SettingsPage = lazy(() => import("@/pages/admin/SettingsPage"));
 
 export const router = createBrowserRouter([
   {
