@@ -19,7 +19,19 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 
 // Middleware
-app.use(cors());
+const corsOrigins = process.env.CORS_ORIGIN
+  ?.split(",")
+  .map((o) => o.trim())
+  .filter(Boolean);
+
+app.use(
+  cors({
+    // If CORS_ORIGIN is set (comma-separated list), restrict to those origins.
+    // Otherwise reflect the request origin (allow all) for easy local/dev use.
+    origin: corsOrigins && corsOrigins.length > 0 ? corsOrigins : true,
+    credentials: true,
+  })
+);
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
